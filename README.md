@@ -2,7 +2,7 @@
 
 ESP32-C3 + FreeRTOS on Wokwi. When the last parking bay is occupied, the display must show FULL before the deadline.
 
-Wokwi: _link_
+Wokwi: https://wokwi.com/projects/482996120238069761 
 
 ## Files
 
