@@ -1,4 +1,4 @@
-// Placeholder. Member 3 replaces this.
+// Placeholder. Tan Wei Ru replaces this.
 #include <Arduino.h>
 #include "config.h"
 #include "trace.h"

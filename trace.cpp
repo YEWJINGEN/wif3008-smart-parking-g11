@@ -1,4 +1,4 @@
-// Placeholder. Member 4: add a mutex so lines from different tasks don't mix.
+// Placeholder. Tan Wei Qi: add a mutex so lines from different tasks don't mix.
 #include "trace.h"
 
 void trace_init() {

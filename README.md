@@ -9,9 +9,9 @@ Wokwi: https://wokwi.com/projects/482996120238069761
 | File | Owner |
 |---|---|
 | sketch.ino, config.h | Yew Jing En (Leader) |
-| load.cpp | Member 2 |
-| parking.cpp, diagram.json | Member 3 |
-| trace.cpp, tools/ | Member 4 |
-| comm.cpp | Member 5 |
+| load.cpp | Shino |
+| parking.cpp, diagram.json | Tan Wei Ru |
+| trace.cpp, tools/ | Tan Wei Qi |
+| comm.cpp | Cynthia Ong Ka |
 
 Only edit your own files, on your own branch.

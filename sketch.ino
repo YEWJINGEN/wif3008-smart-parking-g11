@@ -11,10 +11,10 @@ void setup() {
   delay(200);
   Serial.println("t_ms,task,id,event");
 
-  trace_init();     // Member 4
-  parking_start();  // Member 3
-  load_start();     // Member 2
-  comm_start();     // Member 5
+  trace_init();     // Tan Wei Qi
+  parking_start();  // Tan Wei Ru
+  load_start();     // Shino
+  comm_start();     // Cynthia Ong Ka
 }
 
 void loop() {

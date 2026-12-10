@@ -1,4 +1,4 @@
-// Member 4. Prints one log line: t_ms,task,id,event
+// Tan Wei Qi. Prints one log line: t_ms,task,id,event
 // Events: REL (released), START, FIN (finished)
 #pragma once
 #include <Arduino.h>

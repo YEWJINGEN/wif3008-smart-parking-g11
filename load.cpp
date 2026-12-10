@@ -1,4 +1,4 @@
-// Placeholder. Member 2 replaces this.
+// Placeholder. Shino replaces this.
 #include <Arduino.h>
 #include "config.h"
 #include "trace.h"
