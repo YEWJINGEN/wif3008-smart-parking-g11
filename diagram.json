@@ -3,11 +3,64 @@
   "author": "WIF3008 Group 11",
   "editor": "wokwi",
   "parts": [
-    { "type": "board-esp32-c3-devkitm-1", "id": "esp", "top": 0, "left": 0, "attrs": {} }
+    { "type": "board-esp32-c3-devkitm-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -150,
+      "left": 160,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-slide-switch", "id": "bay1", "top": 196.4, "left": -179.3, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "bay2", "top": 200, "left": -120, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "bay3", "top": 200, "left": -60, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "bay4", "top": 200, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "ledRed", "top": 40, "left": 220, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 40,
+      "left": 270,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 120,
+      "left": 200,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 120,
+      "left": 250,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
-    [ "esp:RX", "$serialMonitor:TX", "", [] ]
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [] ],
+    [ "lcd1:VCC", "esp:3V3.1", "red", [] ],
+    [ "lcd1:SDA", "esp:8", "blue", [] ],
+    [ "lcd1:SCL", "esp:9", "purple", [] ],
+    [ "bay1:2", "esp:0", "orange", [] ],
+    [ "bay1:1", "esp:GND.1", "black", [] ],
+    [ "bay2:2", "esp:1", "orange", [] ],
+    [ "bay2:1", "esp:GND.1", "black", [] ],
+    [ "bay3:2", "esp:3", "orange", [] ],
+    [ "bay3:1", "esp:GND.1", "black", [] ],
+    [ "bay4:2", "esp:4", "orange", [] ],
+    [ "bay4:1", "esp:GND.1", "black", [] ],
+    [ "esp:5", "r1:1", "red", [] ],
+    [ "r1:2", "ledRed:A", "red", [] ],
+    [ "ledRed:C", "esp:GND.1", "black", [] ],
+    [ "esp:6", "r2:1", "green", [] ],
+    [ "r2:2", "ledGreen:A", "green", [] ],
+    [ "ledGreen:C", "esp:GND.1", "black", [] ]
   ],
   "dependencies": {}
 }
