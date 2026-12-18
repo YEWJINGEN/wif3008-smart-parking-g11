@@ -18,6 +18,9 @@
 // Deadlines (ms)
 #define FULL_DEADLINE_MS    100
 #define URGENT_DEADLINE_MS  30
+#define SENSOR_DEADLINE_MS  50    // = SENSOR_PERIOD_MS
+#define REPORT_DEADLINE_MS  500   // = REPORT_PERIOD_MS
+#define LOAD_DEADLINE_MS    200   // = LOAD_PERIOD_MS
 
 // Workload (stress test: change only one value)
 #define LOAD_ITERATIONS  200000UL
