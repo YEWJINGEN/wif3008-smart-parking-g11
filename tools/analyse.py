@@ -16,7 +16,7 @@ WHAT IT DOES
 HOW TO USE  (Python 3.8+, no extra packages)
   python tools/analyse.py logs/normal.txt
   python tools/analyse.py logs/stress.txt --deadline SENSOR=50 --csv logs/stress_jobs.csv
-  python tools/analyse.py logs/fifo.txt --order URGENT,ROUTINE      # Part 3 delivery order
+  python tools/analyse.py logs/fifo_combined.txt --order URGENT,ROUTINE      # Part 3 delivery order
   python tools/analyse.py logs/normal.txt --overlaps                # possible scheduling overlap
   python tools/analyse.py logs/normal.txt --window 2000,32000       # fixed measurement window
 
