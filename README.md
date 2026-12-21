@@ -4,8 +4,10 @@ An ESP32-C3 runs FreeRTOS in Wokwi. The entrance display must show FULL within
 100 ms of the sensor detecting that all four parking bays are occupied.
 
 - **Runnable project:** [Wokwi link](https://wokwi.com/projects/482996120238069761)
-- **Submitted version:** [firmware revision `0bc3765`](https://github.com/YEWJINGEN/wif3008-smart-parking-g11/tree/0bc3765af7eb32adc5b92c77cc65baf280c2022d).
-  All report logs were captured with this code.
+- **Submitted version:** tag [`v1.0-submission`](https://github.com/YEWJINGEN/wif3008-smart-parking-g11/tree/v1.0-submission).
+  The report logs were captured with
+  [firmware revision `0bc3765`](https://github.com/YEWJINGEN/wif3008-smart-parking-g11/tree/0bc3765af7eb32adc5b92c77cc65baf280c2022d).
+  The code has not changed since.
 
 ## Source files
 
