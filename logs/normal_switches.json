@@ -1,0 +1,86 @@
+[
+  {
+    "target": 4000,
+    "bay": 1,
+    "boardBefore": 3990,
+    "release": "4040,AVAIL,1,REL"
+  },
+  {
+    "target": 5000,
+    "bay": 2,
+    "boardBefore": 4990,
+    "release": "5040,AVAIL,2,REL"
+  },
+  {
+    "target": 6000,
+    "bay": 3,
+    "boardBefore": 5990,
+    "release": "6040,AVAIL,3,REL"
+  },
+  {
+    "target": 8000,
+    "bay": 4,
+    "boardBefore": 7990,
+    "release": "8040,FULL,1,REL"
+  },
+  {
+    "target": 10000,
+    "bay": 4,
+    "boardBefore": 9990,
+    "release": "10040,AVAIL,4,REL"
+  },
+  {
+    "target": 12000,
+    "bay": 4,
+    "boardBefore": 11990,
+    "release": "12040,FULL,2,REL"
+  },
+  {
+    "target": 14000,
+    "bay": 4,
+    "boardBefore": 13990,
+    "release": "14040,AVAIL,5,REL"
+  },
+  {
+    "target": 16000,
+    "bay": 4,
+    "boardBefore": 15990,
+    "release": "16040,FULL,3,REL"
+  },
+  {
+    "target": 18000,
+    "bay": 4,
+    "boardBefore": 17990,
+    "release": "18090,AVAIL,6,REL"
+  },
+  {
+    "target": 20000,
+    "bay": 4,
+    "boardBefore": 19990,
+    "release": "20040,FULL,4,REL"
+  },
+  {
+    "target": 22000,
+    "bay": 4,
+    "boardBefore": 21990,
+    "release": "22040,AVAIL,7,REL"
+  },
+  {
+    "target": 24000,
+    "bay": 4,
+    "boardBefore": 23990,
+    "release": "24090,FULL,5,REL"
+  },
+  {
+    "target": 26000,
+    "bay": 4,
+    "boardBefore": 25990,
+    "release": "26040,AVAIL,8,REL"
+  },
+  {
+    "target": 28000,
+    "bay": 4,
+    "boardBefore": 27990,
+    "release": "28040,FULL,6,REL"
+  }
+]

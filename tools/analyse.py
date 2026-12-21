@@ -18,6 +18,7 @@ HOW TO USE  (Python 3.8+, no extra packages)
   python tools/analyse.py logs/stress.txt --deadline SENSOR=50 --csv logs/stress_jobs.csv
   python tools/analyse.py logs/fifo.txt --order URGENT,ROUTINE      # Part 3 delivery order
   python tools/analyse.py logs/normal.txt --overlaps                # possible scheduling overlap
+  python tools/analyse.py logs/normal.txt --window 2000,32000       # fixed measurement window
 
   Deadlines (ms) are read from config.h: every "#define <TASK>_DEADLINE_MS <n>"
   becomes a deadline for task name <TASK> (FULL_DEADLINE_MS -> FULL, etc.).
@@ -280,6 +281,9 @@ def main(argv=None):
                    help="list completion order for these tasks (Part 3 delivery order)")
     p.add_argument("--overlaps", action="store_true",
                    help="list jobs that started while another job was unfinished")
+    p.add_argument("--window", metavar="FROM,TO",
+                   help="measure only jobs released at FROM <= REL < TO (ms); "
+                        "the log must run at least the longest deadline past TO")
     p.add_argument("--csv", metavar="FILE", help="also write the per-job table to a CSV file")
     p.add_argument("--config", default=DEFAULT_CONFIG, metavar="FILE",
                    help="config.h to read *_DEADLINE_MS from (default: ../config.h)")
@@ -312,7 +316,27 @@ def main(argv=None):
             p.error("--end-ms cannot be earlier than the latest trace timestamp")
         log_end = args.end_ms
 
+    window = None
+    if args.window:
+        m = re.fullmatch(r"\s*(\d+)\s*,\s*(\d+)\s*", args.window)
+        if not m or int(m.group(1)) >= int(m.group(2)):
+            p.error("--window must be FROM,TO in ms with FROM < TO, for example 2000,32000")
+        window = (int(m.group(1)), int(m.group(2)))
+        # Keep jobs released inside the window; jobs with no REL stay so they are flagged.
+        jobs = OrderedDict((k, ev) for k, ev in jobs.items()
+                           if ev.get("REL") is None or window[0] <= ev["REL"] < window[1])
+        if not jobs:
+            print("No jobs released inside --window %d,%d" % window, file=sys.stderr)
+            return 1
+
     rows, warnings = analyse(jobs, deadlines, log_end, args.end_ms is not None)
+    if window is not None:
+        longest = max((r["deadline_ms"] for r in rows if r["deadline_ms"] is not None), default=0)
+        print("Window: jobs released %d <= REL < %d ms" % window)
+        if log_end < window[1] + longest:
+            warnings.append("log ends at %d ms, before window end + longest deadline (%d ms); "
+                            "run longer so every measured job has a known outcome"
+                            % (log_end, window[1] + longest))
     summary = summarise(rows)
     order_tasks = [t.strip() for t in args.order.split(",") if t.strip()]
     print_report(rows, summary, info, log_end, warnings, order_tasks, args.overlaps, sys.stdout,
