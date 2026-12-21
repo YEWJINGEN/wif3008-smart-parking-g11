@@ -24,6 +24,7 @@ An ESP32-C3 runs FreeRTOS in Wokwi. The entrance display must show FULL within
 
 | Report section | Files in `logs/` | Settings |
 |---|---|---|
+| 1.2 Task set (Load execution time) | `load_selftest.txt` | 200,000 iterations, `LOAD_SELFTEST` 1 |
 | 2.2 Schedule verification | `preemption.txt` | 200,000 iterations, FIFO |
 | 2.4 Normal test | `normal.txt`, `normal_config.h`, `normal_switches.json` | 200,000 iterations, FIFO |
 | 2.4 Stress test | `stress.txt`, `stress_config.h`, `stress_switches.json` | 400,000 iterations, FIFO |
